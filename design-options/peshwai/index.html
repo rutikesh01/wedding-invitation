@@ -754,7 +754,7 @@ body.theme-peshwai .invite-ornament{color:#a77b3e}
 
 /* Main invitation: a continuous, gentle shower of rose petals */
 .main-rose-shower{position:fixed;inset:0;z-index:95;overflow:hidden;pointer-events:none;contain:strict}
-.main-rose-petal{position:absolute;top:-42px;display:block;width:var(--petal-width);height:var(--petal-height);border-radius:82% 12% 76% 10%;opacity:0;transform:translate3d(0,-5vh,0) rotate(0deg) scale(.82);box-shadow:inset -2px -3px 5px #6e163022,0 2px 5px #31101b20;filter:drop-shadow(0 1px 2px #6b263022);animation:main-rose-fall var(--fall-duration) linear forwards;will-change:transform,opacity}
+.main-rose-petal{position:absolute;top:-42px;display:block;width:var(--petal-width);height:var(--petal-height);border-radius:82% 12% 76% 10%;opacity:0;transform:translate3d(0,-5vh,0) rotate(0deg) scale(.82);box-shadow:inset -2px -3px 5px #6e163044,0 3px 8px #31101b2b;filter:drop-shadow(0 2px 3px #6b263044);animation:main-rose-fall var(--fall-duration) linear forwards;will-change:transform,opacity}
 .main-rose-petal:after{content:"";position:absolute;left:34%;top:11%;width:1px;height:74%;border-radius:50%;background:linear-gradient(180deg,#fff9e488,#fff2e022);transform:rotate(-18deg);opacity:.5}
 .main-rose-petal.rose-tone-1{background:radial-gradient(ellipse at 30% 22%,#ffe0dc 0,#ec9a9d 27%,#c95c75 68%,#9d3154 100%)}
 .main-rose-petal.rose-tone-2{background:radial-gradient(ellipse at 30% 22%,#ffe9e5 0,#f4b8b5 30%,#dc7b8a 70%,#a8435d 100%)}
@@ -762,9 +762,9 @@ body.theme-peshwai .invite-ornament{color:#a77b3e}
 .main-rose-petal.rose-tone-4{background:radial-gradient(ellipse at 30% 22%,#fce2df 0,#d9788c 30%,#a83d5d 72%,#762746 100%)}
 @keyframes main-rose-fall{
  0%{opacity:0;transform:translate3d(0,-5vh,0) rotate(0deg) scale(.82)}
- 9%{opacity:.68}
- 35%{opacity:.64;transform:translate3d(var(--fall-drift-mid),36vh,0) rotate(calc(var(--fall-rotate)*.34)) scale(.98)}
- 72%{opacity:.54;transform:translate3d(var(--fall-drift-end),78vh,0) rotate(calc(var(--fall-rotate)*.76)) scale(1.04)}
+ 9%{opacity:.82}
+ 35%{opacity:.76;transform:translate3d(var(--fall-drift-mid),36vh,0) rotate(calc(var(--fall-rotate)*.34)) scale(.98)}
+ 72%{opacity:.65;transform:translate3d(var(--fall-drift-end),78vh,0) rotate(calc(var(--fall-rotate)*.76)) scale(1.04)}
  100%{opacity:0;transform:translate3d(var(--fall-drift),112vh,0) rotate(var(--fall-rotate)) scale(1.08)}
 }
 @media(prefers-reduced-motion:reduce){.main-rose-shower{display:none!important}}
@@ -1148,9 +1148,9 @@ body.theme-peshwai .invite-ornament{color:#a77b3e}
    const petal=document.createElement('i');
    petal.className='main-rose-petal '+tones[nextTone%tones.length];nextTone++;
    petal.style.left=(Math.random()*100)+'%';
-   petal.style.setProperty('--petal-width',(10+Math.random()*10)+'px');
-   petal.style.setProperty('--petal-height',(16+Math.random()*14)+'px');
-   petal.style.setProperty('--fall-duration',(17+Math.random()*7)+'s');
+   petal.style.setProperty('--petal-width',(13+Math.random()*11)+'px');
+   petal.style.setProperty('--petal-height',(20+Math.random()*15)+'px');
+   petal.style.setProperty('--fall-duration',(21+Math.random()*9)+'s');
    petal.style.setProperty('--fall-drift-mid',((Math.random()-.5)*110)+'px');
    petal.style.setProperty('--fall-drift-end',((Math.random()-.5)*150)+'px');
    petal.style.setProperty('--fall-drift',((Math.random()-.5)*210)+'px');
@@ -1158,8 +1158,8 @@ body.theme-peshwai .invite-ornament{color:#a77b3e}
    layer.appendChild(petal);
    petal.addEventListener('animationend',()=>petal.remove(),{once:true});
   };
-  for(let i=0;i<10;i++)window.setTimeout(createPetal,i*520);
-  const showerTimer=window.setInterval(createPetal,1250);
+  for(let i=0;i<22;i++)window.setTimeout(createPetal,i*260);
+  const showerTimer=window.setInterval(createPetal,720);
  };
  const finish=()=>{root.classList.add('dismissed');document.body.style.overflow='';setTimeout(()=>{root.remove();startMainRoseShower();},750);};
  root.querySelector('.journey-progress').style.display='none';syncProgressButtons();
