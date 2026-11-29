@@ -695,6 +695,62 @@ body.theme-peshwai .invite-ornament{color:#a77b3e}
   font-synthesis:weight;
 }
 
+
+/* Extra slow floral animation: soft petals, gentle drift and staggered timing */
+.book-petals i{animation-duration:19s!important;filter:drop-shadow(0 2px 5px #c89a4e3a)}
+.book-petals i:nth-child(1){left:3%;top:15%;font-size:19px;animation-delay:-2s}
+.book-petals i:nth-child(2){left:13%;top:60%;font-size:15px;animation-delay:-9s}
+.book-petals i:nth-child(3){right:5%;top:13%;font-size:22px;animation-delay:-14s}
+.book-petals i:nth-child(4){right:12%;top:72%;font-size:17px;animation-delay:-5s}
+.book-petals i:nth-child(5){left:26%;top:1%;font-size:13px;animation-delay:-12s}
+.book-petals i:nth-child(6){right:27%;bottom:0;font-size:15px;animation-delay:-7s}
+.book-petals i:nth-child(7){left:0;top:42%;font-size:17px;animation-delay:-16s}
+.book-petals i:nth-child(8){right:1%;top:39%;font-size:14px;animation-delay:-4s}
+.book-petals i:nth-child(9){left:35%;bottom:1%;font-size:18px;animation-delay:-11s}
+.book-petals i:nth-child(10){right:36%;top:0;font-size:12px;animation-delay:-6s}
+.book-petals i:nth-child(11){left:8%;top:88%;font-size:15px;animation-delay:-15s}
+.book-petals i:nth-child(12){right:8%;top:87%;font-size:20px;animation-delay:-8s}
+.book-petals i:nth-child(13){left:47%;top:5%;font-size:13px;animation-delay:-17s}
+.book-petals i:nth-child(14){right:47%;bottom:2%;font-size:16px;animation-delay:-10s}
+.book-petals i:nth-child(odd){color:#d0a95f}
+.book-petals i:nth-child(even){color:#df9b83}
+@keyframes book-petal-drift{
+ 0%{opacity:0;transform:translate3d(-5px,22px,0) rotate(-22deg) scale(.72)}
+ 18%{opacity:.72}
+ 70%{opacity:.62}
+ 100%{opacity:0;transform:translate3d(18px,-48px,0) rotate(38deg) scale(1.08)}
+}
+.royal-farman-petals{position:absolute;z-index:14;inset:-22px -12px;overflow:visible;pointer-events:none}
+.royal-farman-petals i{position:absolute;display:block;font-style:normal;opacity:0;filter:drop-shadow(0 2px 4px #a57e4740);animation:royal-petal-float 22s ease-in-out infinite}
+.royal-farman-petals i:nth-child(1){left:1%;top:12%;font-size:18px;animation-delay:-3s}
+.royal-farman-petals i:nth-child(2){right:2%;top:8%;font-size:14px;animation-delay:-13s}
+.royal-farman-petals i:nth-child(3){left:0;top:41%;font-size:20px;animation-delay:-8s}
+.royal-farman-petals i:nth-child(4){right:0;top:37%;font-size:16px;animation-delay:-17s}
+.royal-farman-petals i:nth-child(5){left:4%;bottom:8%;font-size:15px;animation-delay:-11s}
+.royal-farman-petals i:nth-child(6){right:3%;bottom:6%;font-size:19px;animation-delay:-5s}
+.royal-farman-petals i:nth-child(7){left:18%;top:0;font-size:12px;animation-delay:-15s}
+.royal-farman-petals i:nth-child(8){right:18%;top:2%;font-size:14px;animation-delay:-7s}
+.royal-farman-petals i:nth-child(9){left:12%;top:74%;font-size:13px;animation-delay:-19s}
+.royal-farman-petals i:nth-child(10){right:12%;top:73%;font-size:16px;animation-delay:-10s}
+.royal-farman-petals i:nth-child(11){left:48%;top:-3%;font-size:13px;animation-delay:-4s}
+.royal-farman-petals i:nth-child(12){left:52%;bottom:-1%;font-size:14px;animation-delay:-16s}
+@keyframes royal-petal-float{
+ 0%{opacity:0;transform:translate3d(-4px,20px,0) rotate(-18deg) scale(.78)}
+ 16%{opacity:.72}
+ 72%{opacity:.58}
+ 100%{opacity:0;transform:translate3d(16px,-44px,0) rotate(32deg) scale(1.08)}
+}
+.floral-celebration,.royal-reveal-blossom{position:fixed;z-index:1500;pointer-events:none;font-style:normal;line-height:1;transform:translate(-50%,-50%);animation:floral-celebrate 4.8s cubic-bezier(.18,.58,.28,1) forwards}
+@keyframes floral-celebrate{
+ 0%{opacity:0;transform:translate(-50%,-50%) scale(.65) rotate(0)}
+ 18%{opacity:.86}
+ 100%{opacity:0;transform:translate3d(calc(-50% + var(--dx)),calc(-50% + var(--dy)),0) scale(1.08) rotate(var(--spin))}
+}
+@media(prefers-reduced-motion:reduce){
+ .book-petals i,.royal-farman-petals i{animation:none!important;opacity:.18}
+ .floral-celebration,.royal-reveal-blossom{display:none!important}
+}
+
 </style>
 </head>
 <body class="theme-peshwai">
@@ -706,7 +762,7 @@ body.theme-peshwai .invite-ornament{color:#a77b3e}
   <div class="journey-page active" id="journeyPage1">
    <div class="journey-kicker">A TRADITIONAL INVITATION · A BEAUTIFUL BEGINNING</div>
    <div class="journey-book-stage">
-    <div class="book-petals" aria-hidden="true"><i>✿</i><i>✦</i><i>❋</i><i>✿</i><i>✧</i><i>❋</i></div>
+    <div class="book-petals" aria-hidden="true"><i>✿</i><i>❀</i><i>✽</i><i>❋</i><i>✿</i><i>❁</i><i>✾</i><i>❀</i><i>✿</i><i>✽</i><i>❋</i><i>❁</i><i>✾</i><i>❀</i></div>
     <div class="journey-book-wrap" id="journeyBook" role="button" tabindex="0" aria-expanded="false" aria-label="शुभविवाहाचे आमंत्रण पुस्तक उघडा">
      <div class="journey-book-glow"></div>
      <div class="journey-book-inner">
@@ -821,6 +877,7 @@ body.theme-peshwai .invite-ornament{color:#a77b3e}
       <span class="royal-pull-tassel" aria-hidden="true"></span>
       <span class="royal-pull-instruction">खाली ओढा</span>
      </button>
+     <div class="royal-farman-petals" aria-hidden="true"><i>✿</i><i>❀</i><i>✽</i><i>❋</i><i>✾</i><i>❁</i><i>✿</i><i>❀</i><i>✽</i><i>❋</i><i>✾</i><i>❁</i></div>
     </div>
     <span class="royal-pull-hint">लाल रेशमी झालर खाली ओढा ✦</span>
    </div>
@@ -1048,12 +1105,14 @@ body.theme-peshwai .invite-ornament{color:#a77b3e}
  const celebrate=origin=>{
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const rect=origin.getBoundingClientRect(),colors=['#d9ad59','#dc806b','#4d8b76','#f0dcae','#8d739e'];
-  for(let i=0;i<28;i++){
-   const bit=document.createElement('i');
-   bit.className='celebration-burst';bit.style.left=(rect.left+rect.width/2)+'px';bit.style.top=(rect.top+rect.height/2)+'px';
-   bit.style.background=colors[i%colors.length];bit.style.borderRadius=i%3===0?'50%':'2px';
-   bit.style.setProperty('--dx',((Math.random()-.5)*230)+'px');bit.style.setProperty('--dy',(-35-Math.random()*175)+'px');bit.style.setProperty('--spin',(Math.random()*720-360)+'deg');
-   document.body.appendChild(bit);setTimeout(()=>bit.remove(),1550);
+  const flowers=['✿','❀','✽','❋','❁','✾'];
+  for(let i=0;i<20;i++){
+   const petal=document.createElement('i');petal.className='floral-celebration';petal.textContent=flowers[i%flowers.length];
+   petal.style.left=(rect.left+rect.width/2)+'px';petal.style.top=(rect.top+rect.height/2)+'px';
+   petal.style.color=colors[i%colors.length];petal.style.fontSize=(13+(i%4)*3)+'px';
+   petal.style.setProperty('--dx',((Math.random()-.5)*210)+'px');petal.style.setProperty('--dy',(-45-Math.random()*155)+'px');petal.style.setProperty('--spin',(Math.random()*180-90)+'deg');
+   petal.style.animationDelay=(Math.random()*.7)+'s';
+   document.body.appendChild(petal);setTimeout(()=>petal.remove(),5600);
   }
  };
  const finish=()=>{root.classList.add('dismissed');document.body.style.overflow='';setTimeout(()=>root.remove(),750);};
@@ -1112,13 +1171,14 @@ body.theme-peshwai .invite-ornament{color:#a77b3e}
   const paper=stage.querySelector('.royal-sanad-paper');if(paper)paper.setAttribute('aria-hidden','false');
   const button=document.getElementById('showInvitation');if(button)button.disabled=false;
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  const rect=paper.getBoundingClientRect(),colors=['#c9a45c','#f0dfb4','#9f2635','#4e806c'];
-  for(let i=0;i<24;i++){
-   const spark=document.createElement('i');spark.textContent=i%3===0?'✦':'•';
-   spark.style.cssText='position:fixed;z-index:1400;pointer-events:none;left:'+(rect.left+rect.width/2)+'px;top:'+(rect.top+rect.height*.38)+'px;color:'+colors[i%colors.length]+';font-size:'+(10+i%8)+'px;transition:transform .95s ease,opacity .95s ease;opacity:1';
-   document.body.appendChild(spark);
-   requestAnimationFrame(()=>{spark.style.transform='translate('+(Math.random()*180-90)+'px,'+(-25-Math.random()*145)+'px) rotate('+(Math.random()*360)+'deg)';spark.style.opacity='0';});
-   setTimeout(()=>spark.remove(),1050);
+  const rect=paper.getBoundingClientRect(),colors=['#c9a45c','#e9d4a4','#9f2635','#739477'],flowers=['✿','❀','✽','❋','❁','✾'];
+  for(let i=0;i<12;i++){
+   const blossom=document.createElement('i');blossom.className='royal-reveal-blossom';blossom.textContent=flowers[i%flowers.length];
+   blossom.style.left=(rect.left+rect.width/2)+'px';blossom.style.top=(rect.top+rect.height*.58)+'px';
+   blossom.style.color=colors[i%colors.length];blossom.style.fontSize=(14+(i%4)*3)+'px';
+   blossom.style.setProperty('--dx',((Math.random()-.5)*160)+'px');blossom.style.setProperty('--dy',(-45-Math.random()*125)+'px');blossom.style.setProperty('--spin',(Math.random()*160-80)+'deg');
+   blossom.style.animationDelay=(Math.random()*.5)+'s';
+   document.body.appendChild(blossom);setTimeout(()=>blossom.remove(),5600);
   }
  };
  handle.addEventListener('pointerdown',e=>{
