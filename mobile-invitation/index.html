@@ -250,7 +250,7 @@
   const destination=typeof target==='number'?target:target.getBoundingClientRect().top+window.pageYOffset;
   const start=window.pageYOffset;
   const distance=destination-start;
-  const time=duration||Math.min(3200,Math.max(1900,Math.abs(distance)*.62));
+  const time=duration||Math.min(6500,Math.max(3600,Math.abs(distance)*1.25));
   const started=performance.now();
   if(slowScrollFrame)cancelAnimationFrame(slowScrollFrame);
   const step=now=>{
@@ -294,7 +294,7 @@
   if(bookScene.classList.contains('opened'))return;
   bookScene.classList.add('opened');bookInstruction.classList.remove('show');
   setTimeout(()=>{ $('opening').style.transition='opacity .75s,transform .9s';$('opening').style.opacity='0';$('opening').style.transform='scale(1.03)';
-   setTimeout(()=>{$('opening').hidden=true;window.slowScrollTo($('intro'),2400);startTyping();flowerBurst(12);},520);
+   setTimeout(()=>{$('opening').hidden=true;window.slowScrollTo($('intro'),4200);startTyping();flowerBurst(12);},520);
   },780);
  });
  $('songButton').addEventListener('click',()=>window.open(songUrl,'_blank','noopener,noreferrer'));
@@ -393,7 +393,7 @@
   bookScene.classList.remove('opened');bookInstruction.classList.add('show');
   paper.classList.remove('open');paper.style.height='0px';paper.setAttribute('aria-hidden','true');pullStage.classList.remove('scroll-open');openedScroll=false;
   $('petalLayer').replaceChildren();eventIndex=1;eventAnimating=false;positionEvent(false);showStory(0);
-  window.slowScrollTo(0,2600);
+  window.slowScrollTo(0,4500);
  });
  // Venue actions.
  $('copyAddress').addEventListener('click',async()=>{const b=$('copyAddress');try{await navigator.clipboard.writeText(address);b.textContent='पत्ता कॉपी झाला ✓';}catch(e){const t=document.createElement('textarea');t.value=address;document.body.appendChild(t);t.select();try{document.execCommand('copy');b.textContent='पत्ता कॉपी झाला ✓';}catch(_){b.textContent='कॉपी करता आले नाही';}t.remove();}setTimeout(()=>b.textContent='पत्ता कॉपी करा',2200);});
