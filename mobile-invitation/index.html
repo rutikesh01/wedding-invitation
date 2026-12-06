@@ -16,7 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Tiro+Devanagari+Marathi:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{--wine:#6e1f2f;--wine2:#4b1421;--wine3:#8b3b4b;--gold:#c9a766;--gold2:#e9d49e;--gold3:#9b783b;--ivory:#fffaf2;--paper:#fffdf8;--blush:#f6e8e7;--blush2:#f0d9d8;--ink:#422d2d;--muted:#8b7470;--shadow:0 22px 55px #4c18201a;--mr:'Tiro Devanagari Marathi',serif;--latin:'Montserrat',sans-serif;--head:'Playfair Display','Tiro Devanagari Marathi',serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:16px;overflow-x:clip;max-width:100%}body{margin:0;color:var(--ink);background:linear-gradient(180deg,#fff8f3,#fbf1ed 32%,#fffaf3 100%);font-family:var(--mr);overflow-x:hidden}button,a{font:inherit}button{cursor:pointer}a{color:inherit}img{max-width:100%;display:block}button:focus-visible,a:focus-visible{outline:3px solid #d3aa63;outline-offset:3px}.latin{font-family:var(--latin)}.heading{font-family:var(--head);font-weight:600}.small-label{font:600 9px/1.5 var(--latin);letter-spacing:.22em;text-transform:uppercase;color:var(--gold3)}
+*{box-sizing:border-box}html{scroll-behavior:auto;scroll-padding-top:16px;overflow-x:clip;max-width:100%}body{margin:0;color:var(--ink);background:linear-gradient(180deg,#fff8f3,#fbf1ed 32%,#fffaf3 100%);font-family:var(--mr);overflow-x:hidden}button,a{font:inherit}button{cursor:pointer}a{color:inherit}img{max-width:100%;display:block}button:focus-visible,a:focus-visible{outline:3px solid #d3aa63;outline-offset:3px}.latin{font-family:var(--latin)}.heading{font-family:var(--head);font-weight:600}.small-label{font:600 9px/1.5 var(--latin);letter-spacing:.22em;text-transform:uppercase;color:var(--gold3)}
 /* Persistent floral frame */
 .floral-frame{position:fixed;inset:0;z-index:20;pointer-events:none;overflow:hidden}.corner-rose{position:absolute;width:clamp(78px,23vw,140px);height:auto;opacity:.8;filter:drop-shadow(0 9px 9px #58182720);will-change:transform;animation:cornerBloom 7s ease-in-out infinite;animation-play-state:paused}.corner-rose.top-left{top:5px;left:-25px}.corner-rose.top-right{top:18px;right:-28px;transform:rotate(26deg)}.corner-rose.bottom-left{bottom:10px;left:-30px;transform:rotate(-22deg) scale(.82)}.corner-rose.bottom-right{bottom:4px;right:-27px;transform:rotate(18deg) scale(.9);animation-delay:-3.5s}@keyframes cornerBloom{0%,100%{scale:.97;rotate:-1.5deg}50%{scale:1.04;rotate:2deg}}.marigold-strings{position:fixed;z-index:18;top:-3px;left:0;right:0;height:90px;display:flex;justify-content:space-around;pointer-events:none;transform-origin:top center}.m-string{width:16px;height:88px;position:relative;transform-origin:top center;animation:swing 4.8s ease-in-out infinite}.m-string:before{content:"";position:absolute;left:7px;top:0;height:65px;width:2px;background:linear-gradient(#9f7844,#d5ae64)}.m-string:after{content:"✿";position:absolute;top:57px;left:-2px;color:#d89c33;text-shadow:0 3px 0 #a76725,0 0 8px #f6d78a;font-size:18px}.m-string:nth-child(2n){animation-delay:-1.7s;transform:scale(.83)}.m-string:nth-child(3n){animation-delay:-.8s;transform:scale(.92)}.marigold-strings:not(.in-view) .m-string{animation-play-state:paused}.marigold-strings.in-view .m-string{animation-play-state:running}@keyframes swing{0%,100%{rotate:-5deg}50%{rotate:6deg}}
 /* Loader + 3D cover */
@@ -153,7 +153,7 @@
   <p class="parent-line soft-reveal">सौ. लता व श्री. विष्णू निवृत्ती पवार यांची कन्या</p>
   <p class="invite-line soft-reveal">आपण सहकुटुंब उपस्थित राहून नवदाम्पत्यास शुभाशीर्वाद द्यावेत, ही नम्र विनंती.</p>
   <p class="intro-date soft-reveal">सोमवार · २८ डिसेंबर २०२६ · दुपारी १:१० वाजता</p>
-  <button class="down-cue" type="button" onclick="document.getElementById('saveDate').scrollIntoView({behavior:'smooth'})"><span>पुढे चला</span><i>↓</i></button>
+  <button class="down-cue" type="button" onclick="window.slowScrollTo(document.getElementById('saveDate'))"><span>पुढे चला</span><i>↓</i></button>
  </div>
 </section>
 
@@ -244,6 +244,24 @@
  const mapUrl='https://maps.app.goo.gl/ePYtTFHmDGu4ZixU6?g_st=ac';
  const address='डांगरे वस्ती, जातेगाव, ता. नांदगाव, जि. नाशिक, महाराष्ट्र, भारत';
  const $=id=>document.getElementById(id);
+ // Deliberately slower, eased scrolling for the invitation's section transitions.
+ let slowScrollFrame=0;
+ window.slowScrollTo=(target,duration)=>{
+  const destination=typeof target==='number'?target:target.getBoundingClientRect().top+window.pageYOffset;
+  const start=window.pageYOffset;
+  const distance=destination-start;
+  const time=duration||Math.min(3200,Math.max(1900,Math.abs(distance)*.62));
+  const started=performance.now();
+  if(slowScrollFrame)cancelAnimationFrame(slowScrollFrame);
+  const step=now=>{
+   const progress=Math.min(1,(now-started)/time);
+   const eased=progress<.5?4*progress*progress*progress:1-Math.pow(-2*progress+2,3)/2;
+   window.scrollTo(0,start+distance*eased);
+   if(progress<1)slowScrollFrame=requestAnimationFrame(step);
+   else slowScrollFrame=0;
+  };
+  slowScrollFrame=requestAnimationFrame(step);
+ };
  const loader=$('loader'), bookInstruction=$('bookInstruction'), bookScene=$('bookScene');
  // Loader waits for every embedded image and the requested font faces. Music is a YouTube link, not an attached MP3.
  const imageReady=[...document.images].map(img=>img.decode?img.decode().catch(()=>{}):new Promise(resolve=>{if(img.complete)resolve();else{img.addEventListener('load',resolve,{once:true});img.addEventListener('error',resolve,{once:true});}}));
@@ -276,7 +294,7 @@
   if(bookScene.classList.contains('opened'))return;
   bookScene.classList.add('opened');bookInstruction.classList.remove('show');
   setTimeout(()=>{ $('opening').style.transition='opacity .75s,transform .9s';$('opening').style.opacity='0';$('opening').style.transform='scale(1.03)';
-   setTimeout(()=>{$('opening').hidden=true;$('intro').scrollIntoView({behavior:'smooth',block:'start'});startTyping();flowerBurst(12);},520);
+   setTimeout(()=>{$('opening').hidden=true;window.slowScrollTo($('intro'),2400);startTyping();flowerBurst(12);},520);
   },780);
  });
  $('songButton').addEventListener('click',()=>window.open(songUrl,'_blank','noopener,noreferrer'));
@@ -375,7 +393,7 @@
   bookScene.classList.remove('opened');bookInstruction.classList.add('show');
   paper.classList.remove('open');paper.style.height='0px';paper.setAttribute('aria-hidden','true');pullStage.classList.remove('scroll-open');openedScroll=false;
   $('petalLayer').replaceChildren();eventIndex=1;eventAnimating=false;positionEvent(false);showStory(0);
-  window.scrollTo({top:0,behavior:'smooth'});
+  window.slowScrollTo(0,2600);
  });
  // Venue actions.
  $('copyAddress').addEventListener('click',async()=>{const b=$('copyAddress');try{await navigator.clipboard.writeText(address);b.textContent='पत्ता कॉपी झाला ✓';}catch(e){const t=document.createElement('textarea');t.value=address;document.body.appendChild(t);t.select();try{document.execCommand('copy');b.textContent='पत्ता कॉपी झाला ✓';}catch(_){b.textContent='कॉपी करता आले नाही';}t.remove();}setTimeout(()=>b.textContent='पत्ता कॉपी करा',2200);});
