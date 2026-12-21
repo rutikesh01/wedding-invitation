@@ -304,7 +304,7 @@ h2{color:#214c43}
 
 
 /* Guest journey: two playful welcome screens before the invitation */
-.guest-journey{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;overflow:auto;padding:24px 15px;background:
+.guest-journey{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;min-height:100vh;z-index:1200;display:grid;place-items:center;overflow-y:auto;overscroll-behavior:contain;padding:24px 15px;background:
  radial-gradient(circle at 15% 15%,#f8d9cc 0,transparent 28%),
  radial-gradient(circle at 90% 85%,#cde5d7 0,transparent 32%),
  linear-gradient(135deg,#fff9ed,#e9f2e9 58%,#fff1e7);transition:opacity .7s ease,visibility .7s ease}
@@ -624,6 +624,8 @@ h2{color:#214c43}
 }
 /* ROYAL MAROON & ANTIQUE GOLD */
 body.theme-royal{background:#f5eee2;color:#351c26}
+body.journey-active{overflow:hidden}
+body.journey-active>.hero,body.journey-active>main{visibility:hidden}
 body.theme-royal .guest-journey{background:radial-gradient(circle at 12% 14%,#f0d9ba 0,transparent 29%),radial-gradient(circle at 91% 86%,#d9b7a4 0,transparent 31%),linear-gradient(135deg,#fff8eb,#eadcc8 55%,#f8eadc)}
 body.theme-royal .journey-shell{border:1px solid #bd985f;background:#fff9eef2;box-shadow:0 28px 90px #53132320}
 body.theme-royal .journey-page h1{color:#681c30}
@@ -684,7 +686,7 @@ body.theme-royal .invite-ornament{color:#aa8144}
 
 </style>
 </head>
-<body class="theme-royal">
+<body class="theme-royal journey-active">
 
 <!-- Page 1: animated opening book -->
 <div class="guest-journey" id="guestJourney">
@@ -946,7 +948,7 @@ body.theme-royal .invite-ornament{color:#aa8144}
   }
   setTimeout(()=>{
    root.classList.add('dismissed');
-   setTimeout(()=>root.remove(),950);
+   setTimeout(()=>{document.body.classList.remove('journey-active');root.remove();},950);
   },reduced?100:1850);
  };
  book.addEventListener('click',openBook);
