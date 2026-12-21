@@ -686,7 +686,7 @@ body.theme-royal .invite-ornament{color:#aa8144}
 </head>
 <body class="theme-royal">
 
-<!-- Welcome sequence: animated book, guest quiz, then pull-string date reveal. -->
+<!-- Page 1: animated opening book -->
 <div class="guest-journey" id="guestJourney">
  <div class="journey-orbit orbit-a"></div><div class="journey-orbit orbit-b"></div>
  <div class="journey-shell">
@@ -723,12 +723,8 @@ body.theme-royal .invite-ornament{color:#aa8144}
     <div class="journey-book-note-en">TAP THE BOOK TO OPEN</div>
    </div>
   </div>
-  <div 
  </div>
 </div>
-
-
-
 
 <header class="hero">
  <div class="hero-inner">
@@ -959,55 +955,6 @@ body.theme-royal .invite-ornament{color:#aa8144}
  });
 })();
 </script>
-<script>
-(() => {
- const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- document.querySelectorAll('[data-pull-date]').forEach(card=>{
-  const windowEl=card.querySelector('.pull-date-window');
-  const handle=card.querySelector('.pull-date-handle');
-  if(!windowEl||!handle)return;
-  let startY=null,delta=0;
-  const reveal=()=>{
-   if(windowEl.classList.contains('is-revealed'))return;
-   windowEl.classList.add('is-revealed');
-   const continueButton=document.getElementById('showInvitation');
-   if(continueButton)continueButton.disabled=false;
-   handle.setAttribute('aria-expanded','true');
-   handle.setAttribute('aria-label','लग्नाची तारीख उघडली आहे');
-   handle.style.setProperty('--pull-distance','42px');
-   if(!reduced){
-    const r=windowEl.getBoundingClientRect();
-    for(let i=0;i<12;i++){
-     const bit=document.createElement('i');bit.textContent=i%2?'✦':'•';
-     bit.style.cssText='position:fixed;z-index:1300;pointer-events:none;color:#d3a54e;font-size:'+(10+i%7)+'px;left:'+(r.left+r.width/2)+'px;top:'+(r.top+r.height/2)+'px;transition:transform .9s ease,opacity .9s ease;opacity:1';
-     document.body.appendChild(bit);
-     requestAnimationFrame(()=>{bit.style.transform='translate('+(Math.random()*150-75)+'px,'+(Math.random()*-115-15)+'px) rotate('+(Math.random()*240)+'deg)';bit.style.opacity='0';});
-     setTimeout(()=>bit.remove(),1000);
-    }
-   }
-  };
-  handle.addEventListener('pointerdown',e=>{
-   if(windowEl.classList.contains('is-revealed'))return;
-   startY=e.clientY;delta=0;
-   try{handle.setPointerCapture(e.pointerId);}catch(_){}
-  });
-  handle.addEventListener('pointermove',e=>{
-   if(startY===null||windowEl.classList.contains('is-revealed'))return;
-   delta=Math.max(0,Math.min(65,e.clientY-startY));
-   handle.style.setProperty('--pull-distance',delta+'px');
-  });
-  handle.addEventListener('pointerup',()=>{
-   if(startY===null)return;
-   const didPull=delta>=16;startY=null;
-   if(didPull)reveal();else handle.style.setProperty('--pull-distance','0px');
-  });
-  handle.addEventListener('pointercancel',()=>{
-   startY=null;
-   if(!windowEl.classList.contains('is-revealed'))handle.style.setProperty('--pull-distance','0px');
-  });
-  handle.addEventListener('click',reveal);
- });
-})();
-</script>
+
 </body>
 </html>
